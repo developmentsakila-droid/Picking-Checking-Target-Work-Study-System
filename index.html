@@ -46,7 +46,7 @@
         </div>
         <div>
           <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">Picking &amp; Checking Target &amp; Work Study System</h1>
-          <p class="text-xs sm:text-sm text-slate-400">Dynamic manpower optimizer, line-balancing &amp; route assignment planner</p>
+          <p class="text-xs sm:text-sm text-slate-400">Dynamic manpower optimizer, OT calculator &amp; route assignment planner</p>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2">
@@ -73,24 +73,24 @@
     <section class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 shadow-lg">
       <div class="flex items-center justify-between mb-3">
         <h2 class="text-sm font-semibold text-white flex items-center gap-2">
-          <i class="fa-solid fa-sliders text-emerald-400"></i>
+          <i class="text-xl fa-solid fa-sliders text-emerald-400"></i>
           Target Settings &amp; Baseline Comparison (Per Day)
         </h2>
-        <span class="text-xs text-slate-400 hidden sm:inline">Adjust values to recalculate headcount &amp; utilization in real time</span>
+        <span class="text-xs text-slate-400 hidden sm:inline">Adjust values to recalculate headcount, utilization &amp; extra hours in real time</span>
       </div>
-      <div class="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
         <div>
           <label for="pickTargetInput" class="block text-xs font-medium text-slate-300 mb-1">
             Picking Target (LKR)
           </label>
-          <input id="pickTargetInput" type="number" inputmode="decimal" value="2500000"
+          <input id="pickTargetInput" type="text" inputmode="decimal" value="2,500,000"
             class="w-full px-3 py-2 text-sm rounded-lg bg-slate-900 border border-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600" />
         </div>
         <div>
           <label for="checkTargetInput" class="block text-xs font-medium text-slate-300 mb-1">
             Checking Target (LKR)
           </label>
-          <input id="checkTargetInput" type="number" inputmode="decimal" value="6500000"
+          <input id="checkTargetInput" type="text" inputmode="decimal" value="6,500,000"
             class="w-full px-3 py-2 text-sm rounded-lg bg-slate-900 border border-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600" />
         </div>
         <div>
@@ -129,9 +129,9 @@
               </span>
             </label>
 
-            <button id="btnResetManual" type="button" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 transition cursor-pointer whitespace-nowrap">
+            <button id="btnResetManual" type="button" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg bg-gray-700 hover:bg-rose-500/25 text-rose-300 transition cursor-pointer whitespace-nowrap" title="Reset manual override">
               <i class="fa-solid fa-rotate-left"></i>
-              Reset to Invoice Sum
+              <span>Clear</span>
             </button>
           </div>
 
@@ -147,31 +147,31 @@
         </div>
 
         <!-- 5 Manual Override Columns + Sum Total -->
-        <div class="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
           <div>
             <label for="manualCol1" class="block text-[11px] font-medium text-slate-400 mb-1">Manual 1 (LKR)</label>
             <input id="manualCol1" type="text" inputmode="decimal" placeholder="0"
-              class="manual-col-input w-full px-2.5 py-1.5 text-sm rounded-lg bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition" />
+              class="manual-col-input w-full px-2.5 py-1.5 text-sm rounded-lg bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:border-gray-500 transition" />
           </div>
           <div>
             <label for="manualCol2" class="block text-[11px] font-medium text-slate-400 mb-1">Manual 2 (LKR)</label>
             <input id="manualCol2" type="text" inputmode="decimal" placeholder="0"
-              class="manual-col-input w-full px-2.5 py-1.5 text-sm rounded-lg bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition" />
+              class="manual-col-input w-full px-2.5 py-1.5 text-sm rounded-lg bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:border-gray-500 transition" />
           </div>
           <div>
             <label for="manualCol3" class="block text-[11px] font-medium text-slate-400 mb-1">Manual 3 (LKR)</label>
             <input id="manualCol3" type="text" inputmode="decimal" placeholder="0"
-              class="manual-col-input w-full px-2.5 py-1.5 text-sm rounded-lg bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition" />
+              class="manual-col-input w-full px-2.5 py-1.5 text-sm rounded-lg bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:border-gray-500 transition" />
           </div>
           <div>
             <label for="manualCol4" class="block text-[11px] font-medium text-slate-400 mb-1">Manual 4 (LKR)</label>
             <input id="manualCol4" type="text" inputmode="decimal" placeholder="0"
-              class="manual-col-input w-full px-2.5 py-1.5 text-sm rounded-lg bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition" />
+              class="manual-col-input w-full px-2.5 py-1.5 text-sm rounded-lg bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:border-gray-500 transition" />
           </div>
           <div>
             <label for="manualCol5" class="block text-[11px] font-medium text-slate-400 mb-1">Manual 5 (LKR)</label>
             <input id="manualCol5" type="text" inputmode="decimal" placeholder="0"
-              class="manual-col-input w-full px-2.5 py-1.5 text-sm rounded-lg bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition" />
+              class="manual-col-input w-full px-2.5 py-1.5 text-sm rounded-lg bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:border-gray-500 transition" />
           </div>
           <div>
             <label for="manualWorkloadInput" class="block text-[11px] font-semibold text-amber-300 mb-1">Total Sum (LKR)</label>
@@ -185,23 +185,23 @@
     <!-- 2. KPI Summary Cards (2-col mobile, 4-col desktop) -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
       <!-- Total Value & Count -->
-      <div id="kpiWorkloadCard" class="bg-slate-800 border border-slate-700 rounded-xl p-4 shadow-md flex flex-col justify-between transition-colors">
-        <div class="flex items-center justify-between text-slate-300 text-xs sm:text-sm font-medium">
+      <div id="kpiWorkloadCard" class="bg-gray-900 border border-slate-700 rounded-xl p-4 shadow-lg shadow-black/60 flex flex-col justify-between transition-colors">
+        <div class="flex items-center justify-between font-bold text-slate-300 text-xs sm:text-sm">
           <span>Filtered Workload</span>
-          <span id="kpiManualBadge" class="hidden items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+          <span id="kpiManualBadge" class="hidden items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-bold bg-gray-800 text-amber-300 border border-gray-500/40">
             <i class="fa-solid fa-pen"></i> MANUAL
           </span>
           <i id="kpiWorkloadIcon" class="fa-solid fa-file-invoice-dollar text-emerald-400 text-xl"></i>
         </div>
         <div class="mt-2">
           <div id="kpiTotalValue" class="text-base sm:text-xl font-extrabold text-white tracking-tight truncate">LKR 0.00</div>
-          <div id="kpiTotalCount" class="text-xs sm:text-sm font-bold text-slate-400 mt-1">0 invoices</div>
+          <div id="kpiTotalCount" class="text-xs sm:text-sm font-semibold text-slate-400 mt-1">0 invoices</div>
         </div>
       </div>
 
       <!-- Min Pickers Needed -->
-      <div class="bg-slate-800 border border-slate-700 rounded-xl p-4 shadow-md flex flex-col justify-between">
-        <div class="flex items-center justify-between text-slate-300 text-xs sm:text-sm font-medium">
+      <div class="bg-gray-900 border border-slate-700 rounded-xl p-4 shadow-lg shadow-black/60 flex flex-col justify-between">
+        <div class="flex items-center justify-between font-bold text-slate-300 text-xs sm:text-sm">
           <span>Min Pickers Needed</span>
           <i class="fa-solid fa-person-dolly text-sky-400 text-xl"></i>
         </div>
@@ -209,12 +209,14 @@
           <span id="kpiMinPickers" class="text-xl sm:text-2xl font-extrabold text-white">0</span>
           <span id="kpiExactPickLoad" class="text-xs sm:text-sm font-bold text-slate-400 mt-1">0.00 load</span>
         </div>
-        <div id="kpiPickVsAssigned" class="text-xs sm:text-sm font-bold text-slate-400 mt-1">vs 5 assigned</div>
+        <div id="kpiPickVsAssigned" class="text-[12px] font-bold text-slate-400 mt-1">
+          vs 5 assigned • <span class="text-sky-400 font-extrabold">Target: LKR 0</span>
+        </div>
       </div>
 
       <!-- Min Checkers Needed -->
-      <div class="bg-slate-800 border border-slate-700 rounded-xl p-4 shadow-md flex flex-col justify-between">
-        <div class="flex items-center justify-between text-slate-300 text-xs sm:text-sm font-medium">
+      <div class="bg-gray-900 border border-slate-700 rounded-xl p-4 shadow-lg shadow-black/60 flex flex-col justify-between">
+        <div class="flex items-center justify-between font-bold text-slate-300 text-xs sm:text-sm">
           <span>Min Checkers Needed</span>
           <i class="fa-solid fa-clipboard-check text-violet-400 text-xl"></i>
         </div>
@@ -222,12 +224,14 @@
           <span id="kpiMinCheckers" class="text-xl sm:text-2xl font-extrabold text-white">0</span>
           <span id="kpiExactCheckLoad" class="text-xs sm:text-sm font-bold text-slate-400 mt-1">0.00 load</span>
         </div>
-        <div id="kpiCheckVsAssigned" class="text-xs sm:text-sm font-bold mt-1 text-slate-400">vs 3 assigned</div>
+        <div id="kpiCheckVsAssigned" class="text-[12px] font-bold mt-1 text-slate-400">
+          vs 3 assigned • <span class="text-[16px] text-violet-400 font-extrabold">Target: LKR 0</span>
+        </div>
       </div>
 
       <!-- Min Total vs Assigned -->
-      <div class="bg-slate-800 border border-slate-700 rounded-xl p-4 shadow-md flex flex-col justify-between">
-        <div class="flex items-center justify-between text-slate-300 text-xs sm:text-sm font-medium">
+      <div class="bg-gray-900 border border-slate-700 rounded-xl p-4 shadow-lg shadow-black/60 flex flex-col justify-between">
+        <div class="flex items-center justify-between font-bold text-slate-300 text-xs sm:text-sm">
           <span>Min Total Headcount</span>
           <i class="fa-solid fa-users text-emerald-400 text-lg"></i>
         </div>
@@ -243,14 +247,14 @@
       </div>
     </section>
 
-    <!-- 3. Utilization & Bottleneck Analysis Bar -->
-    <section class="bg-slate-800 border border-slate-700 rounded-xl p-4 sm:p-5 shadow-md space-y-4">
+    <!-- 3. Utilization, Bottleneck & Extra Hours (OT) Analysis -->
+    <section class="bg-gray-900 border border-slate-700 rounded-xl p-4 sm:p-5 shadow-lg shadow-black/60 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <h2 class="text-sm font-semibold text-white flex items-center gap-2">
-          <i class="fa-solid fa-gauge-high text-emerald-400"></i>
-          Utilization &amp; Bottleneck Analysis (Baseline vs Workload)
+          <i class="fa-solid fa-gauge-high text-xl text-emerald-400"></i>
+          Utilization, Standard Target &amp; Extra Hours (OT) Analysis
         </h2>
-        <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-slate-300">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm text-slate-300">
           <span class="bg-slate-900 border border-slate-700 px-2.5 py-1 rounded-lg">
             Picker Target/hr: <strong id="hourlyPickRate" class="text-emerald-400 font-extrabold">LKR 0</strong>
           </span>
@@ -258,11 +262,12 @@
             Checker Target/hr: <strong id="hourlyCheckRate" class="text-sky-400 font-extrabold">LKR 0</strong>
           </span>
           <span class="bg-slate-900 border border-slate-700 px-2.5 py-1 rounded-lg">
-            Ideal Ratio: <strong id="idealRatio" class="text-violet-400">2.17:1</strong>
+            Ideal Ratio: <strong id="idealRatio" class="text-violet-400">2.60:1</strong>
           </span>
         </div>
       </div>
 
+      <!-- Utilization Bars -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <!-- Picking Utilization -->
         <div class="bg-slate-900/70 border border-slate-700/70 rounded-lg p-3.5">
@@ -291,6 +296,66 @@
           <div class="flex justify-between text-xs font-bold text-slate-300 mt-1.5">
             <span id="utilCheckCap">Capacity: LKR 0</span>
             <span id="utilCheckStatus">Balanced</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Standard Target Extra Hours (OT) Forecast Card -->
+      <div class="pt-3 border-t border-slate-700/80">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+          <h3 class="text-xs sm:text-sm font-semibold text-white flex items-center gap-2">
+            <i class="fa-solid fa-clock text-amber-400"></i>
+            Extra Hours (OT) Forecast at Standard Target
+          </h3>
+          <span id="otOverallBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-600/20 text-emerald-300 border border-emerald-500/30">
+            <i class="fa-solid fa-circle-check"></i> Calculating...
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <!-- Picking OT -->
+          <div id="otPickCard" class="bg-slate-800/80 border border-slate-700 rounded-lg p-3 flex flex-col justify-between">
+            <div class="flex items-center justify-between text-xs text-slate-400 font-medium">
+              <span>Picking Team Hours</span>
+              <i class="fa-solid fa-person-dolly text-sky-400"></i>
+            </div>
+            <div class="mt-1.5 flex items-baseline gap-2">
+              <span id="otPickHours" class="text-lg sm:text-xl font-extrabold text-white">0.0 hrs</span>
+              <span id="otPickExtra" class="text-xs font-bold text-emerald-400">(No OT)</span>
+            </div>
+            <div id="otPickDetail" class="text-[12px] font-extrabold text-slate-400 mt-1">
+              Total team OT: 0.0 man-hrs
+            </div>
+          </div>
+
+          <!-- Checking OT -->
+          <div id="otCheckCard" class="bg-slate-800/80 border border-slate-700 rounded-lg p-3 flex flex-col justify-between">
+            <div class="flex items-center justify-between text-xs text-slate-400 font-medium">
+              <span>Checking Team Hours</span>
+              <i class="fa-solid fa-clipboard-check text-violet-400"></i>
+            </div>
+            <div class="mt-1.5 flex items-baseline gap-2">
+              <span id="otCheckHours" class="text-lg sm:text-xl font-extrabold text-white">0.0 hrs</span>
+              <span id="otCheckExtra" class="text-xs font-bold text-emerald-400">(No OT)</span>
+            </div>
+            <div id="otCheckDetail" class="text-[12px] font-extrabold text-slate-400 mt-1">
+              Total team OT: 0.0 man-hrs
+            </div>
+          </div>
+
+          <!-- Total Combined OT -->
+          <div id="otTotalCard" class="bg-slate-800/80 border border-slate-700 rounded-lg p-3 flex flex-col justify-between">
+            <div class="flex items-center justify-between text-xs text-slate-400 font-medium">
+              <span>Total Extra Man-Hours</span>
+              <i class="fa-solid fa-business-time text-amber-400"></i>
+            </div>
+            <div class="mt-1.5 flex items-baseline gap-2">
+              <span id="otTotalManHours" class="text-lg sm:text-xl font-extrabold text-white">0.0 hrs</span>
+              <span id="otShiftDuration" class="text-xs font-semibold text-slate-400">Shift: 9.0h</span>
+            </div>
+            <div id="otTotalDetail" class="text-[12px] font-extrabold text-slate-400 mt-1">
+              Excess value: LKR 0
+            </div>
           </div>
         </div>
       </div>
@@ -482,34 +547,9 @@
   <!-- Application Script -->
   <script>
     // Pre-loaded 25 exact invoices from the user's Dreamron warehouse screenshot
-    const INITIAL_INVOICES = [
-      { id: 1, date: '12/31/2026', invoiceNo: '26DEC_IVD_058929', customer: 'Anira Nishantha Kodithuwakku', value: 788188.31, route: 'Down South', location: 'Elpitiya' },
-      { id: 2, date: '12/31/2026', invoiceNo: '26DEC_IVD_058998', customer: 'Anira Nishantha Kodithuwakku', value: 13523.93, route: 'Down South', location: 'Elpitiya' },
-      { id: 3, date: '12/31/2026', invoiceNo: '26DEC_IVD_058957', customer: 'Dedunu Fashion House', value: 160964.51, route: 'Down South', location: 'Anira Nishantha Kodithuwakku' },
-      { id: 4, date: '12/31/2026', invoiceNo: '26DEC_IVD_058999', customer: 'N.K. Chamika Madushanka', value: 15616.92, route: 'Down South', location: 'Hikkaduwa' },
-      { id: 5, date: '12/31/2026', invoiceNo: '26DEC_IVD_058936', customer: 'N.K. Chamika Madushanka', value: 515573.76, route: 'Down South', location: 'Hikkaduwa' },
-      { id: 6, date: '12/31/2026', invoiceNo: '26DEC_IVD_059003', customer: 'K.W. Priyadarshana', value: 237404.59, route: 'Down South', location: 'Galle' },
-      { id: 7, date: '12/30/2026', invoiceNo: '26DEC_IVN_017269', customer: 'Pink Lovers (AUR)', value: 266698.55, route: 'Down South', location: 'W.M. Nadeeka Chamani' },
-      { id: 8, date: '12/31/2026', invoiceNo: '26DEC_IVD_058942', customer: 'G.Ranjith de Silva - I', value: 1057768.78, route: 'Down South', location: 'Weligama' },
-      { id: 9, date: '12/31/2026', invoiceNo: '26DEC_IVD_058959', customer: 'G.Ranjith de Silva - I', value: 20285.9, route: 'Down South', location: 'Weligama' },
-      { id: 10, date: '12/31/2026', invoiceNo: '26DEC_IVD_058945', customer: 'G.Ranjith de Silva - II', value: 648755.58, route: 'Down South', location: 'Weligama' },
-      { id: 11, date: '12/31/2026', invoiceNo: '26DEC_IVD_058948', customer: 'M.N. Priyanka Nishanthi', value: 980215.89, route: 'Down South', location: 'Weligama' },
-      { id: 12, date: '12/31/2026', invoiceNo: '26DEC_IVD_058997', customer: 'Galle City Center (Pvt) Ltd', value: 48037.46, route: 'Down South', location: 'M.N. Priyanka Nishanthi' },
-      { id: 13, date: '12/31/2026', invoiceNo: '26DEC_IVD_058938', customer: 'Dilan Fashion House & Super Center', value: 98004.82, route: 'Down South', location: 'M.N. Priyanka Nishanthi' },
-      { id: 14, date: '12/31/2026', invoiceNo: '26DEC_IVD_058927', customer: 'Stylish', value: 316934.47, route: 'Down South', location: 'Matara' },
-      { id: 15, date: '12/31/2026', invoiceNo: '26DEC_IVN_017273', customer: 'P. S. Samarasinghe', value: 607725.09, route: 'Down South', location: 'P.S. Samarasinghe' },
-      { id: 16, date: '12/31/2026', invoiceNo: '26DEC_IVD_058981', customer: 'R.G. Kumarathunga', value: 1014235.89, route: 'Down South', location: 'Nakulugamuwa' },
-      { id: 17, date: '12/31/2026', invoiceNo: '26DEC_IVD_059000', customer: 'R.G. Kumarathunga', value: 9418.45, route: 'Down South', location: 'Nakulugamuwa' },
-      { id: 18, date: '12/31/2026', invoiceNo: '26DEC_IVN_017274', customer: 'A.A.D. Premarathna', value: 836309.78, route: 'Down South', location: 'Kariyamaditta' },
-      { id: 19, date: '12/30/2026', invoiceNo: '26DEC_IVD_058920', customer: 'Jayakirana (Pvt) Ltd', value: 604377.56, route: 'Adikari', location: 'A.A.W. Adikari (Kadawatha)' },
-      { id: 20, date: '12/30/2026', invoiceNo: '26DEC_IVD_058902', customer: 'Negombo Sequins', value: 66738.03, route: 'Adikari', location: 'Negombo (Direct)' },
-      { id: 21, date: '12/30/2026', invoiceNo: '26DEC_IVN_017271', customer: 'Negombo Sequins (AUR)', value: 283438.51, route: 'Adikari', location: 'Negombo (Direct)' },
-      { id: 22, date: '12/30/2026', invoiceNo: '26DEC_IVD_058901', customer: 'Pugoda Fancy Palace', value: 47001.54, route: 'Adikari', location: 'Negombo (Direct)' },
-      { id: 23, date: '12/30/2026', invoiceNo: '26DEC_IVN_017262', customer: 'Pugoda Fancy (AUR)', value: 49031.97, route: 'Adikari', location: 'Negombo (Direct)' },
-      { id: 24, date: '12/31/2026', invoiceNo: '26DEC_IVD_058969', customer: 'Srina Palace (Batharamulla)', value: 27510.05, route: 'Manjula', location: 'Baththaramulla (Direct)' },
-      { id: 25, date: '12/31/2026', invoiceNo: '26DEC_IVD_058970', customer: 'Srina Palace (Borella)', value: 39270.07, route: 'Manjula', location: 'Borella (Direct)' }
-    ];
+    
 
+    // Start with an empty invoice sheet (use Add Invoice, Paste Excel, or Manual Override)
     let invoices = [];
     let nextId = 1;
 
@@ -617,7 +657,7 @@
 
     // Main render & calculation function
     const updateDashboard = () => {
-      const pickTarget = Math.max(1, parseFormattedNumber(document.getElementById('pickTargetInput').value) || 3000000);
+      const pickTarget = Math.max(1, parseFormattedNumber(document.getElementById('pickTargetInput').value) || 2500000);
       const checkTarget = Math.max(1, parseFormattedNumber(document.getElementById('checkTargetInput').value) || 6500000);
       const shiftHours = Math.max(1, parseFloat(document.getElementById('shiftHoursInput').value) || 9);
       const assignedPickers = Math.max(1, parseInt(document.getElementById('assignedPickersInput').value, 10) || 5);
@@ -644,7 +684,7 @@
         statusDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
         resetManualBtn.classList.remove('hidden');
         kpiWorkloadCard.classList.remove('border-slate-700');
-        kpiWorkloadCard.classList.add('border-amber-500/60');
+        kpiWorkloadCard.classList.add('border-gray-500');
         kpiManualBadge.classList.remove('hidden');
         kpiManualBadge.classList.add('inline-flex');
         kpiWorkloadIcon.classList.add('hidden');
@@ -667,6 +707,10 @@
       const assignedTotal = assignedPickers + assignedCheckers;
       const diffTotal = assignedTotal - minTotal;
 
+      // Workload per assigned picker & check point
+      const workloadPerPicker = assignedPickers > 0 ? totalValue / assignedPickers : 0;
+      const workloadPerChecker = assignedCheckers > 0 ? totalValue / assignedCheckers : 0;
+
       // 1. Update KPI cards
       document.getElementById('kpiTotalValue').textContent = formatLKR(totalValue);
       document.getElementById('kpiTotalCount').textContent = useManual
@@ -675,11 +719,11 @@
 
       document.getElementById('kpiMinPickers').textContent = minPickers;
       document.getElementById('kpiExactPickLoad').textContent = `${pickLoad.toFixed(2)} load`;
-      document.getElementById('kpiPickVsAssigned').textContent = `vs ${assignedPickers} assigned`;
+      document.getElementById('kpiPickVsAssigned').innerHTML = `vs ${assignedPickers} assigned • <span class="text-sky-400 font-extrabold">Target: ${formatShortLKR(workloadPerPicker)}</span>`;
 
       document.getElementById('kpiMinCheckers').textContent = minCheckers;
       document.getElementById('kpiExactCheckLoad').textContent = `${checkLoad.toFixed(2)} load`;
-      document.getElementById('kpiCheckVsAssigned').textContent = `vs ${assignedCheckers} assigned`;
+      document.getElementById('kpiCheckVsAssigned').innerHTML = `vs ${assignedCheckers} assigned • <span class="text-violet-400 font-extrabold">Target: ${formatShortLKR(workloadPerChecker)}</span>`;
 
       document.getElementById('kpiMinTotal').textContent = minTotal;
       document.getElementById('kpiAssignedTotal').textContent = `vs ${assignedTotal} assigned`;
@@ -697,8 +741,10 @@
       }
 
       // 2. Hourly rates & Utilization bars
-      document.getElementById('hourlyPickRate').textContent = formatShortLKR(pickTarget / shiftHours);
-      document.getElementById('hourlyCheckRate').textContent = formatShortLKR(checkTarget / shiftHours);
+      const hourlyPickTarget = pickTarget / shiftHours;
+      const hourlyCheckTarget = checkTarget / shiftHours;
+      document.getElementById('hourlyPickRate').textContent = formatShortLKR(hourlyPickTarget);
+      document.getElementById('hourlyCheckRate').textContent = formatShortLKR(hourlyCheckTarget);
       document.getElementById('idealRatio').textContent = `${(checkTarget / pickTarget).toFixed(2)}:1`;
 
       const pickCap = assignedPickers * pickTarget;
@@ -707,8 +753,9 @@
       const checkUtil = checkCap > 0 ? (totalValue / checkCap) * 100 : 0;
 
       const applyUtilBar = (prefix, pct, cap, assigned) => {
+        const perPerson = assigned > 0 ? totalValue / assigned : 0;
         document.getElementById(`${prefix}TeamLabel`).textContent = assigned;
-        document.getElementById(`${prefix}Cap`).textContent = `Capacity: ${formatShortLKR(cap)}`;
+        document.getElementById(`${prefix}Cap`).textContent = `Cap: ${formatShortLKR(cap)} • ${formatShortLKR(perPerson)}/each`;
         const pctEl = document.getElementById(`${prefix}Pct`);
         const barEl = document.getElementById(`${prefix}Bar`);
         const statusEl = document.getElementById(`${prefix}Status`);
@@ -717,9 +764,9 @@
 
         if (pct > 100) {
           barEl.className = 'h-full bg-rose-500 rounded-full transition-all duration-300';
-          pctEl.className = 'font-bold text-rose-400';
+          pctEl.className = 'font-bold text-rose-400 ';
           statusEl.textContent = 'Overloaded (Needs OT / +staff)';
-          statusEl.className = 'text-rose-400 font-medium';
+          statusEl.className = 'text-rose-400 font-bold text-[14px]';
         } else if (pct < 70) {
           barEl.className = 'h-full bg-amber-500 rounded-full transition-all duration-300';
           pctEl.className = 'font-bold text-amber-400';
@@ -735,6 +782,66 @@
 
       applyUtilBar('utilPick', pickUtil, pickCap, assignedPickers);
       applyUtilBar('utilCheck', checkUtil, checkCap, assignedCheckers);
+
+      // 2b. Extra Hours (OT) Forecast at Standard Target
+      const pickReqHours = hourlyPickTarget > 0 ? workloadPerPicker / hourlyPickTarget : 0;
+      const checkReqHours = hourlyCheckTarget > 0 ? workloadPerChecker / hourlyCheckTarget : 0;
+      const pickOT = Math.max(0, pickReqHours - shiftHours);
+      const checkOT = Math.max(0, checkReqHours - shiftHours);
+      const pickTeamOT = pickOT * assignedPickers;
+      const checkTeamOT = checkOT * assignedCheckers;
+      const totalTeamOT = pickTeamOT + checkTeamOT;
+      const maxOT = Math.max(pickOT, checkOT);
+
+      const pickExcess = Math.max(0, totalValue - pickCap);
+      const checkExcess = Math.max(0, totalValue - checkCap);
+      const maxExcess = Math.max(pickExcess, checkExcess);
+
+      document.getElementById('otPickHours').textContent = `${pickReqHours.toFixed(1)} hrs`;
+      const otPickExtraEl = document.getElementById('otPickExtra');
+      const otPickCard = document.getElementById('otPickCard');
+      if (pickOT > 0.01) {
+        otPickExtraEl.textContent = `(+${pickOT.toFixed(1)}h OT)`;
+        otPickExtraEl.className = 'text-xs font-bold text-rose-400';
+        otPickCard.className = 'bg-rose-950/30 border border-rose-500/40 rounded-lg p-3 flex flex-col justify-between';
+      } else {
+        otPickExtraEl.textContent = '(No OT)';
+        otPickExtraEl.className = 'text-xs font-bold text-emerald-400';
+        otPickCard.className = 'bg-slate-800/80 border border-slate-700 rounded-lg p-3 flex flex-col justify-between';
+      }
+      document.getElementById('otPickDetail').textContent = `Team OT: ${pickTeamOT.toFixed(1)} man-hrs • Excess: ${formatShortLKR(pickExcess)}`;
+
+      document.getElementById('otCheckHours').textContent = `${checkReqHours.toFixed(1)} hrs`;
+      const otCheckExtraEl = document.getElementById('otCheckExtra');
+      const otCheckCard = document.getElementById('otCheckCard');
+      if (checkOT > 0.01) {
+        otCheckExtraEl.textContent = `(+${checkOT.toFixed(1)}h OT)`;
+        otCheckExtraEl.className = 'text-xs font-bold text-rose-400';
+        otCheckCard.className = 'bg-rose-950/30 border border-rose-500/40 rounded-lg p-3 flex flex-col justify-between';
+      } else {
+        otCheckExtraEl.textContent = '(No OT)';
+        otCheckExtraEl.className = 'text-xs font-bold text-emerald-400';
+        otCheckCard.className = 'bg-slate-800/80 border border-slate-700 rounded-lg p-3 flex flex-col justify-between';
+      }
+      document.getElementById('otCheckDetail').textContent = `Team OT: ${checkTeamOT.toFixed(1)} man-hrs • Excess: ${formatShortLKR(checkExcess)}`;
+
+      document.getElementById('otTotalManHours').textContent = `${totalTeamOT.toFixed(1)} hrs`;
+      document.getElementById('otShiftDuration').textContent = `Shift: ${shiftHours.toFixed(1)}h`;
+      document.getElementById('otTotalDetail').textContent = maxExcess > 0
+        ? `Bottleneck excess: ${formatShortLKR(maxExcess)}`
+        : 'Within standard shift capacity';
+
+      const otBadge = document.getElementById('otOverallBadge');
+      const otTotalCard = document.getElementById('otTotalCard');
+      if (maxOT > 0.01) {
+        otBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40';
+        otBadge.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> +${maxOT.toFixed(1)} hrs Extra Time (OT) Required`;
+        otTotalCard.className = 'bg-rose-950/30 border border-rose-500/40 rounded-lg p-3 flex flex-col justify-between';
+      } else {
+        otBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-600/20 text-emerald-300 border border-emerald-500/30';
+        otBadge.innerHTML = `<i class="fa-solid fa-circle-check"></i> Within Standard ${shiftHours}h Shift (No OT)`;
+        otTotalCard.className = 'bg-slate-800/80 border border-slate-700 rounded-lg p-3 flex flex-col justify-between';
+      }
 
       // 3. Route Breakdown Table
       const routeMap = {};
@@ -831,7 +938,14 @@
         `;
       }
 
-      if (diffTotal > 0) {
+      if (maxOT > 0.01) {
+        planHTML += `
+          <div class="bg-rose-950/60 border border-rose-700/50 rounded-lg p-3 text-rose-200">
+            <i class="fa-solid fa-clock mr-1"></i>
+            <strong>Overtime Alert:</strong> With current staffing (${assignedPickers}P / ${assignedCheckers}C), the team needs <strong>+${maxOT.toFixed(1)} hrs OT</strong> (${totalTeamOT.toFixed(1)} total man-hrs) to finish today's workload at standard target.
+          </div>
+        `;
+      } else if (diffTotal > 0) {
         planHTML += `
           <div class="bg-emerald-950/60 border border-emerald-700/50 rounded-lg p-3 text-emerald-200">
             <i class="fa-solid fa-lightbulb mr-1"></i>
@@ -1020,7 +1134,6 @@
       lines.forEach(line => {
         const cols = line.split('\t');
         if (cols.length >= 4) {
-          // Skip header row if detected
           const cleanVal = cols[3].replace(/[^0-9.-]/g, '');
           const numVal = parseFloat(cleanVal);
           if (isNaN(numVal)) return;
