@@ -80,36 +80,36 @@
       </div>
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
         <div>
-          <label for="pickTargetInput" class="block text-sl font-medium text-slate-300 mb-1">
+          <label for="pickTargetInput" class="block text-xs font-medium text-slate-300 mb-1">
             Picking Target / Day (LKR)
           </label>
-          <input id="pickTargetInput" type="number" min="100000" step="100000" value="2500000"
+          <input id="pickTargetInput" type="text" inputmode="decimal" value="3,000,000"
             class="w-full px-3 py-2 text-sm rounded-lg bg-slate-900 border border-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600" />
         </div>
         <div>
-          <label for="checkTargetInput" class="block text-sl font-medium text-slate-300 mb-1">
+          <label for="checkTargetInput" class="block text-xs font-medium text-slate-300 mb-1">
             Checking Target / Day (LKR)
           </label>
-          <input id="checkTargetInput" type="number" min="100000" step="100000" value="6500000"
+          <input id="checkTargetInput" type="text" inputmode="decimal" value="6,500,000"
             class="w-full px-3 py-2 text-sm rounded-lg bg-slate-900 border border-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600" />
         </div>
         <div>
-          <label for="shiftHoursInput" class="block text-sl font-medium text-slate-300 mb-1">
+          <label for="shiftHoursInput" class="block text-xs font-medium text-slate-300 mb-1">
             Shift Hours / Day
           </label>
           <input id="shiftHoursInput" type="number" min="1" max="24" step="0.5" value="9"
             class="w-full px-3 py-2 text-sm rounded-lg bg-slate-900 border border-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600" />
         </div>
         <div>
-          <label for="assignedPickersInput" class="block text-sl font-medium text-emerald-300 mb-1">
-            Assigned Pickers
+          <label for="assignedPickersInput" class="block text-xs font-medium text-emerald-300 mb-1">
+            Assigned Pickers (Baseline)
           </label>
           <input id="assignedPickersInput" type="number" min="1" max="50" step="1" value="5"
             class="w-full px-3 py-2 text-sm rounded-lg bg-slate-900 border border-emerald-600/60 text-white focus:outline-none focus:ring-2 focus:ring-emerald-600" />
         </div>
         <div class="col-span-2 sm:col-span-1">
-          <label for="assignedCheckersInput" class="block text-sl font-medium text-emerald-300 mb-1">
-            Assigned Check Point
+          <label for="assignedCheckersInput" class="block text-xs font-medium text-emerald-300 mb-1">
+            Assigned Checkers (Baseline)
           </label>
           <input id="assignedCheckersInput" type="number" min="1" max="50" step="1" value="3"
             class="w-full px-3 py-2 text-sm rounded-lg bg-slate-900 border border-emerald-600/60 text-white focus:outline-none focus:ring-2 focus:ring-emerald-600" />
@@ -117,37 +117,67 @@
       </div>
 
       <!-- Manual Filtered Workload Value Override -->
-      <div class="mt-4 pt-4 border-t border-slate-700/80 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
-            <input id="manualOverrideToggle" type="checkbox" class="sr-only peer" />
-            <div class="relative w-10 h-5 bg-slate-700 rounded-full peer peer-checked:bg-emerald-600 transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
-            <span class="text-xs sm:text-sm font-medium text-slate-200 flex items-center gap-1.5">
-              Manual Override
-              <span id="manualStatusDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
-            </span>
-          </label>
+      <div class="mt-4 pt-4 border-t border-slate-700/80 flex flex-col gap-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+              <input id="manualOverrideToggle" type="checkbox" class="sr-only peer" />
+              <div class="relative w-10 h-5 bg-slate-700 rounded-full peer peer-checked:bg-emerald-600 transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+              <span class="text-xs sm:text-sm font-medium text-slate-200 flex items-center gap-1.5">
+                Manual Override
+                <span id="manualStatusDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+              </span>
+            </label>
 
-          <div class="relative flex items-center">
-            <span class="absolute left-3 text-xs font-semibold text-slate-400 pointer-events-none">LKR</span>
-            <input id="manualWorkloadInput" type="number" min="0" step="100000" placeholder="Enter manual value..."
-              class="w-full sm:w-52 pl-11 pr-3 py-1.5 text-sm rounded-lg bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition" />
+            <button id="btnResetManual" type="button" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 transition cursor-pointer whitespace-nowrap">
+              <i class="fa-solid fa-rotate-left"></i>
+              Reset to Invoice Sum
+            </button>
           </div>
 
-          <button id="btnResetManual" type="button" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 transition cursor-pointer whitespace-nowrap">
-            <i class="fa-solid fa-rotate-left"></i>
-            Reset to Invoice Sum
-          </button>
+          <!-- Quick Scenario Presets -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-medium text-slate-400 mr-1">Presets:</span>
+            <button type="button" data-preset="6500000" class="preset-btn px-2.5 py-1 text-xs font-semibold rounded-md bg-slate-900 hover:bg-emerald-600/20 text-slate-300 hover:text-emerald-300 border border-slate-700 hover:border-emerald-600/50 transition cursor-pointer">6.5M</button>
+            <button type="button" data-preset="9000000" class="preset-btn px-2.5 py-1 text-xs font-semibold rounded-md bg-slate-900 hover:bg-emerald-600/20 text-slate-300 hover:text-emerald-300 border border-slate-700 hover:border-emerald-600/50 transition cursor-pointer">9M</button>
+            <button type="button" data-preset="12000000" class="preset-btn px-2.5 py-1 text-xs font-semibold rounded-md bg-slate-900 hover:bg-emerald-600/20 text-slate-300 hover:text-emerald-300 border border-slate-700 hover:border-emerald-600/50 transition cursor-pointer">12M</button>
+            <button type="button" data-preset="15000000" class="preset-btn px-2.5 py-1 text-xs font-semibold rounded-md bg-slate-900 hover:bg-emerald-600/20 text-slate-300 hover:text-emerald-300 border border-slate-700 hover:border-emerald-600/50 transition cursor-pointer">15M</button>
+            <button type="button" data-preset="19500000" class="preset-btn px-2.5 py-1 text-xs font-semibold rounded-md bg-slate-900 hover:bg-emerald-600/20 text-slate-300 hover:text-emerald-300 border border-slate-700 hover:border-emerald-600/50 transition cursor-pointer">19.5M</button>
+          </div>
         </div>
 
-        <!-- Quick Scenario Presets -->
-        <div class="flex flex-wrap items-center gap-1.5">
-          <span class="text-[13px] font-medium text-slate-400 mr-1">Presets:</span>
-          <button type="button" data-preset="6500000" class="preset-btn px-2.5 py-1 text-xs font-semibold rounded-md bg-slate-900 hover:bg-emerald-600/20 text-slate-300 hover:text-emerald-300 border border-slate-700 hover:border-emerald-600/50 transition cursor-pointer">6.5M</button>
-          <button type="button" data-preset="9000000" class="preset-btn px-2.5 py-1 text-xs font-semibold rounded-md bg-slate-900 hover:bg-emerald-600/20 text-slate-300 hover:text-emerald-300 border border-slate-700 hover:border-emerald-600/50 transition cursor-pointer">9M</button>
-          <button type="button" data-preset="12000000" class="preset-btn px-2.5 py-1 text-xs font-semibold rounded-md bg-slate-900 hover:bg-emerald-600/20 text-slate-300 hover:text-emerald-300 border border-slate-700 hover:border-emerald-600/50 transition cursor-pointer">12M</button>
-          <button type="button" data-preset="15000000" class="preset-btn px-2.5 py-1 text-xs font-semibold rounded-md bg-slate-900 hover:bg-emerald-600/20 text-slate-300 hover:text-emerald-300 border border-slate-700 hover:border-emerald-600/50 transition cursor-pointer">15M</button>
-          <button type="button" data-preset="19500000" class="preset-btn px-2.5 py-1 text-xs font-semibold rounded-md bg-slate-900 hover:bg-emerald-600/20 text-slate-300 hover:text-emerald-300 border border-slate-700 hover:border-emerald-600/50 transition cursor-pointer">19.5M</button>
+        <!-- 5 Manual Override Columns + Sum Total -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+          <div>
+            <label for="manualCol1" class="block text-[11px] font-medium text-slate-400 mb-1">Manual 1 (LKR)</label>
+            <input id="manualCol1" type="text" inputmode="decimal" placeholder="0"
+              class="manual-col-input w-full px-2.5 py-1.5 text-sm rounded-lg bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition" />
+          </div>
+          <div>
+            <label for="manualCol2" class="block text-[11px] font-medium text-slate-400 mb-1">Manual 2 (LKR)</label>
+            <input id="manualCol2" type="text" inputmode="decimal" placeholder="0"
+              class="manual-col-input w-full px-2.5 py-1.5 text-sm rounded-lg bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition" />
+          </div>
+          <div>
+            <label for="manualCol3" class="block text-[11px] font-medium text-slate-400 mb-1">Manual 3 (LKR)</label>
+            <input id="manualCol3" type="text" inputmode="decimal" placeholder="0"
+              class="manual-col-input w-full px-2.5 py-1.5 text-sm rounded-lg bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition" />
+          </div>
+          <div>
+            <label for="manualCol4" class="block text-[11px] font-medium text-slate-400 mb-1">Manual 4 (LKR)</label>
+            <input id="manualCol4" type="text" inputmode="decimal" placeholder="0"
+              class="manual-col-input w-full px-2.5 py-1.5 text-sm rounded-lg bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition" />
+          </div>
+          <div>
+            <label for="manualCol5" class="block text-[11px] font-medium text-slate-400 mb-1">Manual 5 (LKR)</label>
+            <input id="manualCol5" type="text" inputmode="decimal" placeholder="0"
+              class="manual-col-input w-full px-2.5 py-1.5 text-sm rounded-lg bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition" />
+          </div>
+          <div>
+            <label for="manualWorkloadInput" class="block text-[11px] font-semibold text-amber-300 mb-1">Total Sum (LKR)</label>
+            <input id="manualWorkloadInput" type="text" readonly placeholder="0"
+              class="w-full px-2.5 py-1.5 text-sm font-bold rounded-lg bg-amber-950/30 border border-amber-500/40 text-amber-300 placeholder-amber-700 focus:outline-none cursor-default" />
+          </div>
         </div>
       </div>
     </section>
@@ -156,50 +186,50 @@
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
       <!-- Total Value & Count -->
       <div id="kpiWorkloadCard" class="bg-slate-800 border border-slate-700 rounded-xl p-4 shadow-md flex flex-col justify-between transition-colors">
-        <div class="flex items-center justify-between text-slate-300 text-sl font-medium">
+        <div class="flex items-center justify-between text-slate-300 text-xs sm:text-sm font-medium">
           <span>Filtered Workload</span>
-          <span id="kpiManualBadge" class="hidden items-center gap-1 px-1.5 py-0.5 rounded text-[12px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+          <span id="kpiManualBadge" class="hidden items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
             <i class="fa-solid fa-pen"></i> MANUAL
           </span>
           <i id="kpiWorkloadIcon" class="fa-solid fa-file-invoice-dollar text-emerald-400 text-xl"></i>
         </div>
         <div class="mt-2">
           <div id="kpiTotalValue" class="text-base sm:text-xl font-extrabold text-white tracking-tight truncate">LKR 0.00</div>
-          <div id="kpiTotalCount" class="text-[14px] font-bold text-slate-400 mt-1">0 invoices</div>
+          <div id="kpiTotalCount" class="text-xs sm:text-sm font-bold text-slate-400 mt-1">0 invoices</div>
         </div>
       </div>
 
       <!-- Min Pickers Needed -->
       <div class="bg-slate-800 border border-slate-700 rounded-xl p-4 shadow-md flex flex-col justify-between">
-        <div class="flex items-center justify-between text-slate-300 text-sl font-medium">
+        <div class="flex items-center justify-between text-slate-300 text-xs sm:text-sm font-medium">
           <span>Min Pickers Needed</span>
           <i class="fa-solid fa-person-dolly text-sky-400 text-xl"></i>
         </div>
         <div class="mt-2 flex items-baseline gap-2">
           <span id="kpiMinPickers" class="text-xl sm:text-2xl font-extrabold text-white">0</span>
-          <span id="kpiExactPickLoad" class="text-[14px] font-bold text-slate-400 mt-1">0.00 load</span>
+          <span id="kpiExactPickLoad" class="text-xs sm:text-sm font-bold text-slate-400 mt-1">0.00 load</span>
         </div>
-        <div id="kpiPickVsAssigned" class="text-[14px] font-bold text-slate-400 mt-1">vs 5 assigned</div>
+        <div id="kpiPickVsAssigned" class="text-xs sm:text-sm font-bold text-slate-400 mt-1">vs 5 assigned</div>
       </div>
 
       <!-- Min Checkers Needed -->
       <div class="bg-slate-800 border border-slate-700 rounded-xl p-4 shadow-md flex flex-col justify-between">
-        <div class="flex items-center justify-between text-slate-300 text-sl font-medium">
+        <div class="flex items-center justify-between text-slate-300 text-xs sm:text-sm font-medium">
           <span>Min Checkers Needed</span>
-          <i class="fa-solid fa-clipboard-check text-violet-400 text-sl"></i>
+          <i class="fa-solid fa-clipboard-check text-violet-400 text-xl"></i>
         </div>
         <div class="mt-2 flex items-baseline gap-2">
           <span id="kpiMinCheckers" class="text-xl sm:text-2xl font-extrabold text-white">0</span>
-          <span id="kpiExactCheckLoad" class="text-[14px] font-bold text-slate-400 mt-1">0.00 load</span>
+          <span id="kpiExactCheckLoad" class="text-xs sm:text-sm font-bold text-slate-400 mt-1">0.00 load</span>
         </div>
-        <div id="kpiCheckVsAssigned" class="text-[14px] font-bold mt-1 text-slate-400">vs 3 assigned</div>
+        <div id="kpiCheckVsAssigned" class="text-xs sm:text-sm font-bold mt-1 text-slate-400">vs 3 assigned</div>
       </div>
 
       <!-- Min Total vs Assigned -->
       <div class="bg-slate-800 border border-slate-700 rounded-xl p-4 shadow-md flex flex-col justify-between">
-        <div class="flex items-center justify-between text-slate-300 text-sl font-medium">
+        <div class="flex items-center justify-between text-slate-300 text-xs sm:text-sm font-medium">
           <span>Min Total Headcount</span>
-          <i class="fa-solid fa-users text-emerald-400 text-sm"></i>
+          <i class="fa-solid fa-users text-emerald-400 text-lg"></i>
         </div>
         <div class="mt-2 flex items-baseline gap-2">
           <span id="kpiMinTotal" class="text-xl sm:text-2xl font-extrabold text-white">0</span>
@@ -220,12 +250,12 @@
           <i class="fa-solid fa-gauge-high text-emerald-400"></i>
           Utilization &amp; Bottleneck Analysis (Baseline vs Workload)
         </h2>
-        <div class="flex flex-wrap items-center gap-3 text-sl text-slate-300">
+        <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-slate-300">
           <span class="bg-slate-900 border border-slate-700 px-2.5 py-1 rounded-lg">
-            Picker Target/hr: <strong id="hourlyPickRate" class="text-emerald-400 text-base text-sl font-extrabold" >LKR 0</strong>
+            Picker Target/hr: <strong id="hourlyPickRate" class="text-emerald-400 font-extrabold">LKR 0</strong>
           </span>
           <span class="bg-slate-900 border border-slate-700 px-2.5 py-1 rounded-lg">
-            Checker Target/hr: <strong id="hourlyCheckRate" class="text-sky-400 text-base text-sl font-extrabold">LKR 0</strong>
+            Checker Target/hr: <strong id="hourlyCheckRate" class="text-sky-400 font-extrabold">LKR 0</strong>
           </span>
           <span class="bg-slate-900 border border-slate-700 px-2.5 py-1 rounded-lg">
             Ideal Ratio: <strong id="idealRatio" class="text-violet-400">2.17:1</strong>
@@ -243,7 +273,7 @@
           <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
             <div id="utilPickBar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
-          <div class="flex justify-between text-[13px] font-bold text-slate-300 mt-1.5">
+          <div class="flex justify-between text-xs font-bold text-slate-300 mt-1.5">
             <span id="utilPickCap">Capacity: LKR 0</span>
             <span id="utilPickStatus">Balanced</span>
           </div>
@@ -258,7 +288,7 @@
           <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
             <div id="utilCheckBar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
-          <div class="flex justify-between text-[13px] font-bold text-slate-300 mt-1.5">
+          <div class="flex justify-between text-xs font-bold text-slate-300 mt-1.5">
             <span id="utilCheckCap">Capacity: LKR 0</span>
             <span id="utilCheckStatus">Balanced</span>
           </div>
@@ -279,7 +309,7 @@
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead class="bg-slate-900/80 text-slate-400 uppercase text-[12px] font-bold tracking-wider border-b border-slate-700">
+            <thead class="bg-slate-900/80 text-slate-400 uppercase text-[11px] tracking-wider border-b border-slate-700">
               <tr>
                 <th class="px-4 py-3 font-semibold">Route</th>
                 <th class="px-3 py-3 font-semibold text-center">Invoices</th>
@@ -492,6 +522,31 @@
       return 'LKR ' + Math.round(num || 0).toLocaleString('en-US');
     };
 
+    // Helper: Parse comma-formatted number input safely
+    const parseFormattedNumber = (str) => {
+      if (str === null || str === undefined) return NaN;
+      const cleaned = String(str).replace(/,/g, '').trim();
+      if (cleaned === '') return NaN;
+      return parseFloat(cleaned);
+    };
+
+    // Helper: Format input value with commas while typing
+    const formatInputWithCommas = (inputEl) => {
+      const raw = inputEl.value.replace(/[^0-9.]/g, '');
+      if (!raw) {
+        inputEl.value = '';
+        return;
+      }
+      const parts = raw.split('.');
+      const intPart = parts[0] ? parseInt(parts[0], 10).toLocaleString('en-US') : '';
+      if (parts.length > 1) {
+        const decPart = parts.slice(1).join('').slice(0, 2);
+        inputEl.value = `${intPart}.${decPart}`;
+      } else {
+        inputEl.value = intPart;
+      }
+    };
+
     // Helper: Invoice size classification
     const getSizeCategory = (value) => {
       if (value > 500000) return 'Large';
@@ -562,8 +617,8 @@
 
     // Main render & calculation function
     const updateDashboard = () => {
-      const pickTarget = Math.max(1, parseFloat(document.getElementById('pickTargetInput').value) || 3000000);
-      const checkTarget = Math.max(1, parseFloat(document.getElementById('checkTargetInput').value) || 6500000);
+      const pickTarget = Math.max(1, parseFormattedNumber(document.getElementById('pickTargetInput').value) || 3000000);
+      const checkTarget = Math.max(1, parseFormattedNumber(document.getElementById('checkTargetInput').value) || 6500000);
       const shiftHours = Math.max(1, parseFloat(document.getElementById('shiftHoursInput').value) || 9);
       const assignedPickers = Math.max(1, parseInt(document.getElementById('assignedPickersInput').value, 10) || 5);
       const assignedCheckers = Math.max(1, parseInt(document.getElementById('assignedCheckersInput').value, 10) || 3);
@@ -574,7 +629,7 @@
 
       // Manual Workload Override check
       const isManualActive = document.getElementById('manualOverrideToggle').checked;
-      const manualRawVal = parseFloat(document.getElementById('manualWorkloadInput').value);
+      const manualRawVal = parseFormattedNumber(document.getElementById('manualWorkloadInput').value);
       const useManual = isManualActive && !isNaN(manualRawVal) && manualRawVal >= 0;
       const totalValue = useManual ? manualRawVal : autoTotalValue;
 
@@ -631,7 +686,7 @@
 
       const staffBadge = document.getElementById('kpiStaffBadge');
       if (diffTotal > 0) {
-        staffBadge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[13px] font-semibold bg-emerald-600/20 text-emerald-300 border border-emerald-500/30';
+        staffBadge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-600/20 text-emerald-300 border border-emerald-500/30';
         staffBadge.innerHTML = `<i class="fa-solid fa-arrow-trend-down"></i> Save ${diffTotal} extra staff`;
       } else if (diffTotal < 0) {
         staffBadge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30';
@@ -842,8 +897,15 @@
       }
     };
 
-    // Event Listeners
-    ['pickTargetInput', 'checkTargetInput', 'shiftHoursInput', 'assignedPickersInput', 'assignedCheckersInput'].forEach(id => {
+    // Event Listeners (Target Settings with comma formatting)
+    ['pickTargetInput', 'checkTargetInput'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', () => {
+        formatInputWithCommas(el);
+        updateDashboard();
+      });
+    });
+    ['shiftHoursInput', 'assignedPickersInput', 'assignedCheckersInput'].forEach(id => {
       document.getElementById(id).addEventListener('input', updateDashboard);
     });
     ['searchInput', 'routeFilter', 'dateFilter'].forEach(id => {
@@ -851,27 +913,81 @@
       document.getElementById(id).addEventListener('change', updateDashboard);
     });
 
-    // Manual Workload Override Listeners
+    // Add Invoice Modal
+    document.getElementById('btnAddInvoice').addEventListener('click', () => toggleModal('addInvoiceModal', true));
+    document.getElementById('closeAddModal').addEventListener('click', () => toggleModal('addInvoiceModal', false));
+    document.getElementById('cancelAddModal').addEventListener('click', () => toggleModal('addInvoiceModal', false));
+    document.getElementById('addInvoiceForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = parseFloat(document.getElementById('newValue').value);
+      if (isNaN(val) || val < 0) {
+        showToast('Please enter a valid invoice value.', 'error');
+        return;
+      }
+      invoices.push({
+        id: nextId++,
+        date: document.getElementById('newDate').value.trim(),
+        invoiceNo: document.getElementById('newInvoiceNo').value.trim(),
+        customer: document.getElementById('newCustomer').value.trim(),
+        value: val,
+        route: document.getElementById('newRoute').value.trim(),
+        location: document.getElementById('newLocation').value.trim()
+      });
+      populateFilters();
+      updateDashboard();
+      toggleModal('addInvoiceModal', false);
+      e.target.reset();
+      document.getElementById('newDate').value = '12/31/2026';
+      document.getElementById('newRoute').value = 'Down South';
+      showToast('Invoice added successfully.', 'success');
+    });
+
+    // Manual Workload Override Listeners (5 Columns + Auto Sum)
     const manualToggle = document.getElementById('manualOverrideToggle');
     const manualInput = document.getElementById('manualWorkloadInput');
+    const manualCols = Array.from(document.querySelectorAll('.manual-col-input'));
+
+    const recalcManualSum = () => {
+      let sum = 0;
+      let hasAny = false;
+      manualCols.forEach(col => {
+        const val = parseFormattedNumber(col.value);
+        if (!isNaN(val) && val > 0) {
+          sum += val;
+          hasAny = true;
+        }
+      });
+      manualInput.value = hasAny
+        ? sum.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 })
+        : '';
+      return { sum, hasAny };
+    };
 
     manualToggle.addEventListener('change', () => {
       if (manualToggle.checked && !manualInput.value) {
         const autoSum = getFilteredInvoices().reduce((s, i) => s + i.value, 0);
-        manualInput.value = autoSum.toFixed(2);
+        if (autoSum > 0) {
+          manualCols[0].value = autoSum.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          recalcManualSum();
+        }
       }
       updateDashboard();
     });
 
-    manualInput.addEventListener('input', () => {
-      if (manualInput.value.trim() !== '' && !manualToggle.checked) {
-        manualToggle.checked = true;
-      }
-      updateDashboard();
+    manualCols.forEach(col => {
+      col.addEventListener('input', () => {
+        formatInputWithCommas(col);
+        const { hasAny } = recalcManualSum();
+        if (hasAny && !manualToggle.checked) {
+          manualToggle.checked = true;
+        }
+        updateDashboard();
+      });
     });
 
     document.getElementById('btnResetManual').addEventListener('click', () => {
       manualToggle.checked = false;
+      manualCols.forEach(col => { col.value = ''; });
       manualInput.value = '';
       updateDashboard();
       showToast('Switched back to auto-calculated invoice sum.', 'info');
@@ -879,8 +995,10 @@
 
     document.querySelectorAll('.preset-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const val = btn.getAttribute('data-preset');
-        manualInput.value = val;
+        const val = parseFloat(btn.getAttribute('data-preset'));
+        manualCols.forEach(col => { col.value = ''; });
+        manualCols[0].value = val.toLocaleString('en-US');
+        recalcManualSum();
         manualToggle.checked = true;
         updateDashboard();
         showToast(`Manual workload set to ${btn.textContent}`, 'info');
