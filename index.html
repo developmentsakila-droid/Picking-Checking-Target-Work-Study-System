@@ -49,35 +49,35 @@
           <p class="text-xs sm:text-sm text-slate-400">Dynamic manpower optimizer, OT calculator &amp; route assignment planner</p>
         </div>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <input id="targetDateInput" type="date"
-          class="px-2.5 py-2 text-xs sm:text-sm font-medium rounded-lg bg-slate-800 text-slate-100 border border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500"
-          title="Select target date to load or save" />
-        <button id="btnLoadTarget" type="button" class="inline-flex items-center gap-2 px-3 py-2 text-xs sm:text-sm font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition cursor-pointer">
-          <i class="fa-solid fa-cloud-arrow-down"></i>
-          <span>Load</span>
-        </button>
-        <button id="btnSaveTarget" type="button" class="inline-flex items-center gap-2 px-3 py-2 text-xs sm:text-sm font-medium rounded-lg bg-sky-600 hover:bg-sky-500 text-white shadow-sm transition cursor-pointer">
-          <i class="fa-solid fa-cloud-arrow-up"></i>
-          <span>Save Target</span>
-        </button>
-        <button id="btnPasteExcel" type="button" class="inline-flex items-center gap-2 px-3 py-2 text-xs sm:text-sm font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
-          <i class="fa-solid fa-paste text-emerald-400"></i>
-          <span>Paste Excel</span>
-        </button>
-        <button id="btnAddInvoice" type="button" class="inline-flex items-center gap-2 px-3 py-2 text-xs sm:text-sm font-medium rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition cursor-pointer">
-          <i class="fa-solid fa-plus"></i>
-          <span>Add Invoice</span>
-        </button>
-        <button id="btnExportCSV" type="button" class="inline-flex items-center gap-2 px-3 py-2 text-xs sm:text-sm font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
-          <i class="fa-solid fa-file-csv text-sky-400"></i>
-          <span>Export CSV</span>
-        </button>
-        <button id="btnResetData" type="button" class="inline-flex items-center gap-2 px-3 py-2 text-xs sm:text-sm font-medium rounded-lg bg-slate-800 hover:bg-rose-900/50 text-slate-300 hover:text-rose-200 border border-slate-700 hover:border-rose-700/60 transition cursor-pointer" title="Clear all invoices from the sheet">
-          <i class="fa-solid fa-rotate-left"></i>
-          <span class="hidden sm:inline">Reset</span>
-        </button>
-      </div>
+     <div class="flex flex-wrap items-center gap-2">
+  <input id="targetDateInput" type="date"
+    class="px-2.5 py-2 text-xs sm:text-sm font-medium rounded-lg bg-slate-800 text-slate-100 border border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500"
+    title="Select target date to load or save" />
+  <button id="btnLoadTarget" type="button" class="inline-flex items-center gap-2 px-3 py-2 text-xs sm:text-sm font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition cursor-pointer">
+    <i class="fa-solid fa-cloud-arrow-down"></i>
+    <span>Load</span>
+  </button>
+  <button id="btnSaveTarget" type="button" class="inline-flex items-center gap-2 px-3 py-2 text-xs sm:text-sm font-medium rounded-lg bg-sky-600 hover:bg-sky-500 text-white shadow-sm transition cursor-pointer">
+    <i class="fa-solid fa-cloud-arrow-up"></i>
+    <span>Save Target</span>
+  </button>
+  <button id="btnPasteExcel" type="button" class="inline-flex items-center gap-2 px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer" title="Paste Excel">
+    <i class="fa-solid fa-paste text-emerald-400"></i>
+    <span class="hidden sm:inline">Paste Excel</span>
+  </button>
+  <button id="btnAddInvoice" type="button" class="inline-flex items-center gap-2 px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-medium rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition cursor-pointer" title="Add Invoice">
+    <i class="fa-solid fa-plus"></i>
+    <span class="hidden sm:inline">Add Invoice</span>
+  </button>
+  <button id="btnExportCSV" type="button" class="inline-flex items-center gap-2 px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer" title="Export CSV">
+    <i class="fa-solid fa-file-csv text-sky-400"></i>
+    <span class="hidden sm:inline">Export CSV</span>
+  </button>
+  <button id="btnResetData" type="button" class="inline-flex items-center gap-2 px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-medium rounded-lg bg-slate-800 hover:bg-rose-900/50 text-slate-300 hover:text-rose-200 border border-slate-700 hover:border-rose-700/60 transition cursor-pointer" title="Clear all invoices from the sheet">
+    <i class="fa-solid fa-rotate-left"></i>
+    <span class="hidden sm:inline">Reset</span>
+  </button>
+</div>
     </header>
 
     <!-- 1. Top Control / Target Settings Panel -->
@@ -641,7 +641,10 @@
       }, 3000);
     };
 
-  const loadTargetByDate = async (dateStr, silentIfMissing = false) => {
+
+
+
+const loadTargetByDate = async (dateStr, silentIfMissing = false) => {
   if (!SCRIPT_URL || SCRIPT_URL === "YOUR_DEPLOYED_WEB_APP_URL") {
     if (!silentIfMissing) showToast('Please set your Google Apps Script URL in SCRIPT_URL.', 'error');
     return;
@@ -661,7 +664,7 @@
     try {
       result = JSON.parse(rawText);
     } catch {
-      throw new Error(`Non-JSON response (check Web App access/deployment): ${rawText.slice(0, 120)}`);
+      throw new Error(`Non-JSON response: ${rawText.slice(0, 120)}`);
     }
     
     if (!res.ok || result.status === 'error') {
@@ -675,11 +678,18 @@
     }
     
     const r = rows[rows.length - 1];
-    const pickTgt = parseFloat(r["Pick Target (LKR)"] ?? r.pickTargetLKR);
-    const checkTgt = parseFloat(r["Check Target (LKR)"] ?? r.checkTargetLKR);
-    const shiftHrs = parseFloat(r["Shift Hours"] ?? r.shiftHours);
-    const assPick = parseInt(r["Assigned Pickers"] ?? r.assignedPickers, 10);
-    const assCheck = parseInt(r["Assigned Checkers"] ?? r.assignedCheckers, 10);
+    const pickField = (obj, ...keys) => {
+      for (const k of keys) {
+        if (obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== '') return obj[k];
+      }
+      return '';
+    };
+    
+    const pickTgt = parseFormattedNumber(pickField(r, "Pick Target (LKR)", "pickTargetLKR"));
+    const checkTgt = parseFormattedNumber(pickField(r, "Check Target (LKR)", "checkTargetLKR"));
+    const shiftHrs = parseFloat(pickField(r, "Shift Hours", "shiftHours"));
+    const assPick = parseInt(pickField(r, "Assigned Pickers", "assignedPickers"), 10);
+    const assCheck = parseInt(pickField(r, "Assigned Checkers", "assignedCheckers"), 10);
     
     if (!isNaN(pickTgt) && pickTgt > 0) document.getElementById('pickTargetInput').value = pickTgt.toLocaleString('en-US');
     if (!isNaN(checkTgt) && checkTgt > 0) document.getElementById('checkTargetInput').value = checkTgt.toLocaleString('en-US');
@@ -687,16 +697,22 @@
     if (!isNaN(assPick) && assPick > 0) document.getElementById('assignedPickersInput').value = assPick;
     if (!isNaN(assCheck) && assCheck > 0) document.getElementById('assignedCheckersInput').value = assCheck;
     
-    const mOverride = String(r["Manual Override"] ?? r.manualOverride ?? "").toUpperCase() === "TRUE";
-    document.getElementById('manualOverrideToggle').checked = mOverride;
+    const mVals = [
+      pickField(r, "Manual 1", "manual1"),
+      pickField(r, "Manual 2", "manual2"),
+      pickField(r, "Manual 3", "manual3"),
+      pickField(r, "Manual 4", "manual4"),
+      pickField(r, "Manual 5", "manual5")
+    ];
     
-    document.getElementById('manualCol1').value = formatNumberDisplay(r["Manual 1"] ?? r.manual1);
-    document.getElementById('manualCol2').value = formatNumberDisplay(r["Manual 2"] ?? r.manual2);
-    document.getElementById('manualCol3').value = formatNumberDisplay(r["Manual 3"] ?? r.manual3);
-    document.getElementById('manualCol4').value = formatNumberDisplay(r["Manual 4"] ?? r.manual4);
-    document.getElementById('manualCol5').value = formatNumberDisplay(r["Manual 5"] ?? r.manual5);
+    mVals.forEach((val, idx) => {
+      document.getElementById(`manualCol${idx + 1}`).value = formatNumberDisplay(parseFormattedNumber(val));
+    });
     
-    recalcManualSum();
+    const { hasAny } = recalcManualSum();
+    const mOverride = String(pickField(r, "Manual Override", "manualOverride")).trim().toUpperCase() === "TRUE";
+    document.getElementById('manualOverrideToggle').checked = hasAny || mOverride;
+    
     updateDashboard();
     showToast(`Loaded target & Manual 1–5 for ${dateStr}.`, 'success');
   } catch (err) {
@@ -707,6 +723,7 @@
     btn.innerHTML = origHTML;
   }
 };
+
 
 
     document.getElementById('btnLoadTarget').addEventListener('click', () => {
