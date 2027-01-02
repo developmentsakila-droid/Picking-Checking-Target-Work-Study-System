@@ -70,7 +70,7 @@
     </header>
 
     <!-- 1. Top Control / Target Settings Panel -->
-    <section class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 shadow-lg">
+    <section class="bg-slate-800/90 border border-slate-700 rounded-xl p-2 sm:p-3 shadow-lg">
       <div class="flex items-center justify-between mb-3">
         <h2 class="text-sm font-semibold text-white flex items-center gap-2">
           <i class="text-xl fa-solid fa-sliders text-emerald-400"></i>
@@ -304,13 +304,15 @@
       <!-- Standard Target Extra Hours (OT) Forecast Card -->
       <div class="pt-3 border-t border-slate-700/80">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
-          <h3 class="text-xs sm:text-sm font-semibold text-white flex items-center gap-2">
-            <i class="fa-solid fa-clock text-amber-400"></i>
-            Extra Hours (OT) Forecast at Standard Target
-          </h3>
-          <span id="otOverallBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-600/20 text-emerald-300 border border-emerald-500/30">
-            <i class="fa-solid fa-circle-check"></i> Calculating...
-          </span>
+          <div class="flex flex-wrap items-center gap-2">
+  <h3 class="text-xs sm:text-sm font-semibold text-white inline-flex items-center gap-2">
+    <i class="fa-solid fa-clock text-amber-400"></i>
+    Extra Hours (OT) Forecast at Standard Target :
+  </h3>
+  <span id="otOverallBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 whitespace-nowrap">
+    <i class="fa-solid fa-circle-check"></i> Calculating...
+  </span>
+</div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -802,9 +804,9 @@
       const otPickExtraEl = document.getElementById('otPickExtra');
       const otPickCard = document.getElementById('otPickCard');
       if (pickOT > 0.01) {
-        otPickExtraEl.textContent = `(+${pickOT.toFixed(1)}h OT)`;
+        otPickExtraEl.textContent = `(with +${pickOT.toFixed(1)}h OT)`;
         otPickExtraEl.className = 'text-xs font-bold text-rose-400';
-        otPickCard.className = 'bg-rose-950/30 border border-rose-500/40 rounded-lg p-3 flex flex-col justify-between';
+        otPickCard.className = 'bg-rose-950/30 border border-gray-800 rounded-lg p-3 flex flex-col justify-between';
       } else {
         otPickExtraEl.textContent = '(No OT)';
         otPickExtraEl.className = 'text-xs font-bold text-emerald-400';
@@ -816,9 +818,9 @@
       const otCheckExtraEl = document.getElementById('otCheckExtra');
       const otCheckCard = document.getElementById('otCheckCard');
       if (checkOT > 0.01) {
-        otCheckExtraEl.textContent = `(+${checkOT.toFixed(1)}h OT)`;
+        otCheckExtraEl.textContent = `(with +${checkOT.toFixed(1)}h OT)`;
         otCheckExtraEl.className = 'text-xs font-bold text-rose-400';
-        otCheckCard.className = 'bg-rose-950/30 border border-rose-500/40 rounded-lg p-3 flex flex-col justify-between';
+        otCheckCard.className = 'bg-rose-950/30 border border-gray-800 rounded-lg p-3 flex flex-col justify-between';
       } else {
         otCheckExtraEl.textContent = '(No OT)';
         otCheckExtraEl.className = 'text-xs font-bold text-emerald-400';
@@ -835,11 +837,11 @@
       const otBadge = document.getElementById('otOverallBadge');
       const otTotalCard = document.getElementById('otTotalCard');
       if (maxOT > 0.01) {
-        otBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40';
+        otBadge.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-extrabold bg-rose-500/20 text-rose-100 border border-gray-700';
         otBadge.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> +${maxOT.toFixed(1)} hrs Extra Time (OT) Required`;
-        otTotalCard.className = 'bg-rose-950/30 border border-rose-500/40 rounded-lg p-3 flex flex-col justify-between';
+        otTotalCard.className = 'bg-rose-950/30 border border-gray-800 rounded-lg p-3 flex flex-col justify-between';
       } else {
-        otBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-600/20 text-emerald-300 border border-emerald-500/30';
+        otBadge.className = 'inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-bold bg-emerald-600/20 text-emerald-300 border border-emerald-500/30';
         otBadge.innerHTML = `<i class="fa-solid fa-circle-check"></i> Within Standard ${shiftHours}h Shift (No OT)`;
         otTotalCard.className = 'bg-slate-800/80 border border-slate-700 rounded-lg p-3 flex flex-col justify-between';
       }
